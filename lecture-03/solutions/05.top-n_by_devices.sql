@@ -18,7 +18,7 @@ from
         v.device_type,
         sum(v.minutes_watched)    as total_minutes,
         count(distinct v.show_id) as distinct_shows,
-        rank() over
+        dense_rank() over
             (partition by v.user_id
             order by sum(v.minutes_watched) desc
             )                     as device_rank_for_user
